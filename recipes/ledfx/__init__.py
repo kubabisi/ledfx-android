@@ -4,7 +4,16 @@ A few changes are required to use LedFX on Android:
   - All requirements must be listed in this recipe file because python-for-android doesn't install them from setup.py by default
   - Requirements that are not pure python need their own recipes to tell python-for-android how to compile it on android. Aubio is one example.
 """
+import os
+from pathlib import Path
+
 from pythonforandroid.recipe import PyProjectRecipe
+
+
+# Keep pip compatible with the temporary venv used by python-for-android.
+os.environ.setdefault(
+    "PIP_CONSTRAINT", str(Path(__file__).with_name("pip-constraints.txt"))
+)
 
 
 class LedFxRecipe(PyProjectRecipe):
@@ -12,6 +21,8 @@ class LedFxRecipe(PyProjectRecipe):
     This recipe instructs python-for-android how to build LedFx. The LedFx source is expected to be already located in deps/ledfx
     """
     name = 'ledfx'
+    hostpython_prerequisites = ['pdm-backend']
+    extra_build_args = ['--no-isolation']
 
     depends = [
         'numpy',

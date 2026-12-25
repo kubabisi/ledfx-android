@@ -8,20 +8,27 @@ class SamplerateLedfxRecipe(PyProjectRecipe):
     url = 'git+https://github.com/ledfx/python-samplerate-ledfx'
 
     depends = ['numpy']
+    hostpython_prerequisites = ['cmake', 'setuptools-scm>=8']
+    extra_build_args = ['--no-isolation']
 
     def get_recipe_env(self, arch, **kwargs):
         env = super().get_recipe_env(arch, **kwargs)
-        
+        python_include_dir = self.ctx.python_recipe.include_root(arch.arch)
+        python_library = join(
+            self.ctx.python_recipe.link_root(arch.arch),
+            f"libpython{self.ctx.python_recipe.link_version}.so",
+        )
         env['CMAKE_ARGS'] = ' '.join([
-            env.get('CMAKE_ARGS', ''),  # existing CMAKE_ARGS, if any
-            '-DCMAKE_SYSTEM_NAME=Android',  # tell cmake to cross compile for Android
-            f'-DCMAKE_ANDROID_ARCH_ABI={arch.arch}',  # set ABI version
-            f'-DCMAKE_ANDROID_NDK={self.ctx.ndk_dir}',  # set NDK path
-            '-DPYBIND11_USE_CROSSCOMPILING=ON',  # tell pybind11 we're cross compiling
-            '-DPYBIND11_FINDPYTHON=OFF',  # disable pybind11's FindPython
-            f'-DPYTHON_INCLUDE_DIRS={self.ctx.python_recipe.include_root(arch.arch)}'  # tell pybind11 where to find Python
+            env.get('CMAKE_ARGS', ''),
+            '-DCMAKE_SYSTEM_NAME=Android',
+            f'-DCMAKE_ANDROID_ARCH_ABI={arch.arch}',
+            f'-DCMAKE_ANDROID_NDK={self.ctx.ndk_dir}',
+            '-DPYBIND11_USE_CROSSCOMPILING=ON',
+            '-DPYBIND11_FINDPYTHON=OFF',
+            f'-DPYTHON_INCLUDE_DIR={python_include_dir}',
+            f'-DPYTHON_INCLUDE_DIRS={python_include_dir}',
+            f'-DPYTHON_LIBRARY={python_library}',
         ])
-        
         return env
 
 
