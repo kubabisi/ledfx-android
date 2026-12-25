@@ -6,6 +6,8 @@ class Pybase64Recipe(PyProjectRecipe):
     url = 'git+https://github.com/mayeut/pybase64'
     
     depends = ['setuptools']
+    hostpython_prerequisites = ['setuptools']
+    extra_build_args = ['--no-isolation']
 
 
 recipe = Pybase64Recipe()

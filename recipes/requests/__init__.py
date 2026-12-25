@@ -6,6 +6,7 @@ class RequestsRecipe(PyProjectRecipe):
     version = 'v2.32.5'
     url = 'https://github.com/psf/requests/archive/{version}.tar.gz'
     depends = ['setuptools']
+    extra_build_args = ['--no-isolation']
 
     python_depends = [
         # "charset_normalizer>=2,<4",  # probably needs dedicated recipe to use this, but chardet seems to work fine
