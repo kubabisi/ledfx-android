@@ -4,6 +4,7 @@ from pythonforandroid.recipes.pyjnius import PyjniusRecipe as BasePyjniusRecipe
 
 
 class PyjniusRecipe(BasePyjniusRecipe):
+    hostpython_prerequisites = ["Cython~=3.1.2"]
     extra_build_args = ["--no-isolation"]
 
     def get_recipe_dir(self):

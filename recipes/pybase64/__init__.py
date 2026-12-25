@@ -2,7 +2,7 @@ from pythonforandroid.recipe import PyProjectRecipe
 
 class Pybase64Recipe(PyProjectRecipe):
     
-    version = 'v1.4.2'
+    version = 'v1.5.0'
     url = 'git+https://github.com/mayeut/pybase64'
     
     depends = ['setuptools']

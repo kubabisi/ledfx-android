@@ -32,16 +32,16 @@ class LedFxRecipe(PyProjectRecipe):
         'pybase64',
         'pillow',
         'samplerate-ledfx',
+        'pyfastnoiselite-ledfx',
         'requests',
-        'netifaces',
-        'vnoise'
+        'netifaces'
     ]
     
     python_depends = [
         'multidict>=6.4.3,<7',
         'sacn>=1.9.0,<2',
         'python-osc>=1.9.3,<2',
-        'stupidartnet>=1.4.0,<2',
+        'stupidartnet>=1.6.0,<2',
         'openrgb-python>=0.2.15,<1',
         'flux-led>=1.2.0,<2',
         'aiohttp-cors>=0.8.1,<1',
@@ -54,7 +54,8 @@ class LedFxRecipe(PyProjectRecipe):
         'webcolors>=24,<25',
         'packaging>=21,<22',
         'xled>=0.7.0',
-        'lifx-async>=5.1.0'
+        'lifx-async>=6.5.1',
+        'audio-hotplug>=0.1.0'
     ]
 
 
