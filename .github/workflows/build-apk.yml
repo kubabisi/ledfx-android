@@ -50,7 +50,11 @@ jobs:
             libssl-dev
           export PATH=$PATH:~/.local/bin/
           python3 -m pip install --upgrade pip
-          python3 -m pip install --upgrade git+https://github.com/kivy/buildozer
+          # python3 -m pip install --upgrade git+https://github.com/kivy/buildozer
+          # temporary workaround for issue https://github.com/kivy/buildozer/issues/2067 
+          # installing PR: https://github.com/kivy/buildozer/pull/2068
+          python3 -m pip install --upgrade "git+https://github.com/AccelQuasarDragon/buildozer.git@bed510d3d0c728dee2fc0282d7e4e236883afa5d"
+          
       - name: Build with Buildozer
         run: buildozer android debug
       - name: Upload artifacts
